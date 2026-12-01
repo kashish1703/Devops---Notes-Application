@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ "Create Account" if mode == "register" else "Sign In" }} — CloudNotes{% endblock %}
+
+{% block content %}
+<section class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <a href="{{ url_for('notes.login_page') }}" class="auth-tab {{ 'active' if mode == 'login' else '' }}">Sign In</a>
+      <a href="{{ url_for('notes.register_page') }}" class="auth-tab {{ 'active' if mode == 'register' else '' }}">Register</a>
+    </div>
+
+    {% if mode == "register" %}
+      <h1>Create your workspace</h1>
+      <p class="muted">Store, organize, and search notes securely across devices.</p>
+      <form method="post" action="{{ url_for('notes.register_page') }}" class="stack-form">
+        <label>
+          <span>Username</span>
+          <input type="text" name="username" minlength="3" required placeholder="e.g. kashish" />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" required placeholder="kashish@example.com" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" name="password" minlength="6" required placeholder="At least 6 characters" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      </form>
+    {% else %}
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in to manage your notes via REST API &amp; persistent storage.</p>
+      <form method="post" action="{{ url_for('notes.login_page') }}" class="stack-form">
+        <label>
+          <span>Username or Email</span>
+          <input type="text" name="username" required placeholder="Enter username or email" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" name="password" required placeholder="Enter your password" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

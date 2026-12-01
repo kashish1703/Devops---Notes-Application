@@ -1,0 +1,48 @@
+{
+  "title": "CloudNotes Observability Dashboard",
+  "uid": "cloudnotes-obs-v1",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Container Health (UP Status)",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
+      "targets": [{ "expr": "up{job=\"cloudnotes-app\"}", "refId": "A" }]
+    },
+    {
+      "id": 2,
+      "title": "Notes Created / Updated / Deleted",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 0 },
+      "targets": [
+        { "expr": "notes_created_total", "legendFormat": "Created", "refId": "A" },
+        { "expr": "notes_updated_total", "legendFormat": "Updated", "refId": "B" },
+        { "expr": "notes_deleted_total", "legendFormat": "Deleted", "refId": "C" }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Container CPU Utilization",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [{ "expr": "rate(container_cpu_usage_seconds_total{container=\"cloudnotes-app\"}[2m])", "legendFormat": "{{pod}}", "refId": "A" }]
+    },
+    {
+      "id": 4,
+      "title": "Container Memory Usage (Bytes)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 6 },
+      "targets": [{ "expr": "container_memory_working_set_bytes{container=\"cloudnotes-app\"}", "legendFormat": "{{pod}}", "refId": "A" }]
+    },
+    {
+      "id": 5,
+      "title": "HTTP Request Rate by Path & Status",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [{ "expr": "rate(http_requests_total[1m])", "legendFormat": "{{method}} {{path}} ({{status}})", "refId": "A" }]
+    }
+  ]
+}

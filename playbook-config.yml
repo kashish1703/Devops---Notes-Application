@@ -1,0 +1,49 @@
+---
+- name: Phase 5 - Configuration Management & Host Hardening
+  hosts: all
+  become: true
+  vars:
+    app_env_dir: /opt/cloudnotes
+    log_retention_days: 14
+  tasks:
+    - name: Ensure application configuration directory exists
+      file:
+        path: "{{ app_env_dir }}"
+        state: directory
+        mode: "0750"
+
+    - name: Manage CloudNotes environment configuration file
+      copy:
+        dest: "{{ app_env_dir }}/cloudnotes.env"
+        mode: "0600"
+        content: |
+          APP_NAME=CloudNotes
+          APP_ENV=production
+          LOG_LEVEL=INFO
+          PORT=5000
+
+    - name: Configure logrotate for containerized application logs
+      copy:
+        dest: /etc/logrotate.d/cloudnotes
+        mode: "0644"
+        content: |
+          /var/log/cloudnotes/*.log {
+            daily
+            rotate {{ log_retention_days }}
+            compress
+            delaycompress
+            missingok
+            notifempty
+          }
+
+    - name: Enforce UFW firewall rules for SSH, HTTP, K8s API, and NodePort
+      ufw:
+        rule: allow
+        port: "{{ item }}"
+        proto: tcp
+      loop:
+        - "22"
+        - "80"
+        - "6443"
+        - "30080"
+        - "30081"

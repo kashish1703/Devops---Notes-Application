@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: cloudnotes-project
+  namespace: argocd
+spec:
+  description: GitOps Project for CloudNotes DevOps Capstone (Kashish - 2301730294)
+  sourceRepos:
+    - https://github.com/kashish/devops-notes-application.git
+  destinations:
+    - namespace: cloudnotes
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+    - group: ""
+      kind: PersistentVolume
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"

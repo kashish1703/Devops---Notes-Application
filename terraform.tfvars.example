@@ -1,0 +1,8 @@
+project_name       = "cloudnotes"
+environment        = "prod"
+aws_region         = "ap-south-1"
+availability_zone  = "ap-south-1a"
+instance_type      = "t3.medium"
+worker_count       = 2
+key_name           = "cloudnotes-key"
+allowed_ssh_cidr   = "203.0.113.10/32"

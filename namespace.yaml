@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cloudnotes
+  labels:
+    app.kubernetes.io/part-of: cloudnotes-platform
+    owner: kashish-2301730294

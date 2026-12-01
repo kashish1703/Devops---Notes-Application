@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }} — CloudNotes{% endblock %}
+
+{% block content %}
+<section class="auth-wrapper">
+  <div class="auth-card" style="text-align: center;">
+    <h1>Error {{ code }}</h1>
+    <p class="muted">{{ message }}</p>
+    <a href="{{ url_for('notes.index') }}" class="btn btn-primary">Back to Dashboard</a>
+  </div>
+</section>
+{% endblock %}

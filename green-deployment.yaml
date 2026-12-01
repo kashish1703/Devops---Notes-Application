@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudnotes-green
+  namespace: cloudnotes
+  labels:
+    app: cloudnotes-app
+    slot: green
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cloudnotes-app
+      slot: green
+  template:
+    metadata:
+      labels:
+        app: cloudnotes-app
+        slot: green
+    spec:
+      serviceAccountName: cloudnotes-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: cloudnotes-app
+          image: kashish2301730294/cloudnotes-app:2.0.0
+          ports:
+            - containerPort: 5000
+          env:
+            - name: DEPLOYMENT_COLOR
+              value: "green"
+            - name: APP_VERSION
+              value: "2.0.0"
+          envFrom:
+            - configMapRef:
+                name: cloudnotes-config
+            - secretRef:
+                name: cloudnotes-secrets
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10

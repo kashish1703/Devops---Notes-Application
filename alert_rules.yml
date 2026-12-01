@@ -1,0 +1,35 @@
+groups:
+  - name: cloudnotes_alerts
+    rules:
+      - alert: CloudNotesAppDown
+        expr: up{job="cloudnotes-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "CloudNotes application instance is down"
+          description: "Prometheus lost scrape connectivity to {{ $labels.instance }}."
+
+      - alert: HighContainerCPUUsage
+        expr: rate(container_cpu_usage_seconds_total{container="cloudnotes-app"}[5m]) > 0.80
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage on CloudNotes container"
+
+      - alert: HighContainerMemoryUsage
+        expr: container_memory_working_set_bytes{container="cloudnotes-app"} / container_spec_memory_limit_bytes{container="cloudnotes-app"} > 0.85
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage (>85%) on CloudNotes container"
+
+      - alert: HighHttp5xxErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Elevated HTTP 5xx error rate detected in CloudNotes"
