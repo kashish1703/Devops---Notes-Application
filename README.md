@@ -12,7 +12,7 @@
 
 **CloudNotes** is a production-ready, full-stack Notes management web application built with **Flask**, **PostgreSQL / SQLite**, and a responsive mobile-first UI, engineered alongside a complete **11-Phase DevOps Lifecycle** spanning Git workflows, Jenkins CI, Docker, Kubernetes, Ansible, Terraform, Prometheus + Grafana monitoring, Fluentd centralized logging, security hardening, Blue-Green deployment, and ArgoCD GitOps.
 
----
+
 
 ## ✅ Functional Requirements Coverage
 
