@@ -1,8 +1,8 @@
 # CloudNotes — Full-Stack Notes Application & End-to-End DevOps Platform
 
 > **Capstone Project — DevOps & Cloud Engineering**  
-> **Student Name:** Kashish  
-> **Roll No:** 2301730294  
+> **Student Name:** Kashish , Mehak Arora , Pratik Yadav
+> **Roll No:** 2301730294 , 2301730307, 2301730303 
 > **Degree & Branch:** B.Tech – Computer Science and Engineering (AI/ML)  
 > **Section:** Section E  
 
